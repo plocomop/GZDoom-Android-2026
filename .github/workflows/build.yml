@@ -19,15 +19,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK Licenses
-        run: yes | sdkmanager --licenses > /dev/null || true
-
-      - name: Install NDK and CMake
+      - name: Accept Android SDK Licenses and Install NDK/CMake
         run: |
-          sdkmanager "ndk;26.1.10909125" "cmake;3.22.1"
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;26.1.10909125" "cmake;3.22.1"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -44,4 +39,3 @@ jobs:
           name: GZDoom-Android-2026-debug
           path: "**/build/outputs/apk/**/*.apk"
           if-no-files-found: error
-
